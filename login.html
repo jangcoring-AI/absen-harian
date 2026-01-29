@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login Admin - Jang Team</title>
+  <link rel="stylesheet" href="login-hacker.css"/>
+</head>
+<body>
+  <!-- Video Background -->
+  <video autoplay muted loop id="bgVideo">
+    <source src="matrix.mp4" type="video/mp4">
+    <!-- Fallback YouTube -->
+    <source src="https://www.youtube.com/embed/3-7rK5s0wHY?autoplay=1&mute=1&loop=1&playlist=3-7rK5s0wHY" type="video/youtube">
+  </video>
+
+  <!-- Overlay gelap -->
+  <div class="overlay"></div>
+
+  <!-- Login Card -->
+  <div class="login-container">
+    <div class="login-card">
+        <!-- Logo -->
+<div class="logo-container">
+  <img src="logo.png" alt="Jang Team Logo" class="logo-img">
+  <div class="logo-glow"></div>
+</div>
+
+      <h2>Login Admin</h2>
+      <p>Jang Team System</p>
+      <input type="text" id="username" placeholder="Username" />
+      <input type="password" id="password" placeholder="Password" />
+      <button onclick="loginAdmin()">Masuk</button>
+      <p id="errorMsg"></p>
+    </div>
+  </div>
+
+  <script src="00-auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+/* Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body, html {
+  height: 100%;
+  font-family: "Segoe UI", monospace;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Video Background */
+#bgVideo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+/* Overlay gelap */
+.overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.65);
+  z-index: -1;
+}
+
+/* Login Container */
+.login-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 20px;
+}
+
+/* Login Card */
+.login-card {
+  background: rgba(0, 0, 0, 0.75);
+  border: 1px solid #00ff41;
+  border-radius: 12px;
+  padding: 40px 30px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 0 20px #00ff4166;
+}
+
+.login-card h2 {
+  text-align: center;
+  margin-bottom: 10px;
+  color: #00ff41;
+  letter-spacing: 2px;
+}
+
+.login-card p {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #aaa;
+  font-size: 14px;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  background: #111;
+  border: 1px solid #00ff41;
+  border-radius: 6px;
+  color: #fff;
+  outline: none;
+}
+
+.login-card input:focus {
+  box-shadow: 0 0 8px #00ff41;
+}
+
+.login-card button {
+  width: 100%;
+  padding: 12px;
+  background: #00ff41;
+  color: #000;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-card button:hover {
+  background: #00e037;
+}
+
+#errorMsg {
+  color: #ff4444;
+  text-align: center;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .login-card {
+    padding: 30px 20px;
+  }
+}
+
+/* ---------- LOGO ---------- */
+.logo-container {
+  text-align: center;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.logo-img {
+  width: 350px;
+  height: 90px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 6px #a1a4be);
+  z-index: 2;
+  position: relative;
+}
+
+.logo-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, #00ff4166 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%   { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+  50%  { transform: translate(-50%, -50%) scale(1.1); opacity: 0.5; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .logo-img { width: 70px; height: 70px; }
+  .logo-glow { width: 100px; height: 100px; }
+}

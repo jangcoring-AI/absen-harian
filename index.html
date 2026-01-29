@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Absen Harian - Jang Team</title>
+  <link rel="stylesheet" href="main.css"/>
+</head>
+
+<body>
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2>Jang Team</h2>
+    <button onclick="navigate('dashboard')">📊&nbsp; Dashboard</button>
+    <button onclick="navigate('absen')">📝&nbsp; Absen Harian</button>
+    <button onclick="navigate('riwayat')">📜&nbsp; Riwayat Absen</button>
+    <button onclick="navigate('anggota')">👥&nbsp; Daftar Anggota</button>
+    <button onclick="logoutAdmin()">🚪 Logout</button>
+  </aside>
+
+  <!-- MOBILE HEADER -->
+  <header class="mobile-header">
+    <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+    <h3>Jang Team</h3>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+    <!-- Dashboard -->
+    <section id="dashboard" class="section active">
+  <div class="card">
+    <h3>Dashboard</h3>
+    <img src="logo-small.png" alt="Logo">
+
+    <!-- Kartu Ringkasan -->
+    <div class="dashboard-grid">
+      <div class="dash-card">
+        <div class="dash-icon">👥</div>
+        <div>
+          <div class="dash-value" id="dashAnggota">0</div>
+          <div class="dash-label">Total Anggota</div>
+        </div>
+      </div>
+
+      <div class="dash-card">
+        <div class="dash-icon">✅</div>
+        <div>
+          <div class="dash-value" id="dashHadir">0</div>
+          <div class="dash-label">Hadir Hari Ini</div>
+        </div>
+      </div>
+
+      <div class="dash-card">
+        <div class="dash-icon">💰</div>
+        <div>
+          <div class="dash-value" id="dashTotalGaji">Rp 0</div>
+          <div class="dash-label">Total Gaji Bulan Ini</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grafik 7 Hari -->
+    <h4 style="margin-top: 30px;">Kehadiran 7 Hari Terakhir</h4>
+    <canvas id="chartHadir" width="400" height="200"></canvas>
+  </div>
+
+  <!-- Slip Gaji Keseluruhan -->
+<h4 style="margin-top: 40px;">Slip Gaji Keseluruhan Anggota - <span id="bulanTahun"></span></h4>
+
+<table class="table" id="tabelGajiKeseluruhan">
+  <thead>
+    <tr>
+      <th>No</th>
+      <th>Nama</th>
+      <th>Jabatan</th>
+      <th>Hadir</th>
+      <th>Gaji/Hari</th>
+      <th>Total Gaji</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<div class="slip-gaji" style="margin-top: 20px;">
+  <p class="total">Total Gaji Seluruh Anggota : <b id="totalGajiSeluruh">Rp 0</b></p>
+  <button class="action-btn" onclick="downloadLaporanGajiPDF()">📄 Download PDF Laporan</button>
+</div>
+</section>
+
+    <!-- Absen Harian -->
+    <section id="absen" class="section">
+      <div class="card">
+        <h3>Absen Harian</h3>
+        <img src="logo-small.png" alt="Logo">
+
+        <!-- Info Waktu Real-Time dengan Icon -->
+<div class="time-info">
+  <div class="time-row">
+    <span class="icon">🕒</span>
+    <span id="realTimeClock">--:--:--</span>
+  </div>
+  <div class="time-row">
+    <span class="icon">📅</span>
+    <span id="realDate">Hari, 00 Bulan 0000</span>
+  </div>
+</div>
+        <input
+          type="text"
+          id="searchNama"
+          placeholder="Cari nama anggota..."
+          oninput="filterNama()"
+        />
+        <ul id="searchResult" class="search-list"></ul>
+
+        <div class="absen-action">
+  <button class="action-btn success" onclick="absenMasuk()">Absen Masuk</button>
+  <button class="action-btn danger" onclick="absenPulang()">Absen Pulang</button>
+  <button class="action-btn warning" onclick="absenSakit()">Sakit</button>
+  <button class="action-btn info" onclick="absenLibur()">Libur</button>
+</div>
+      </div>
+    </section>
+
+    <!-- Riwayat Absen -->
+    <section id="riwayat" class="section">
+      <div class="card">
+        <h3>Riwayat Absen</h3>
+        <img src="logo-small.png" alt="Logo">
+
+        <select id="filterNama" onchange="filterRiwayat()">
+          <option value="">-- Pilih Anggota --</option>
+        </select>
+
+        <div class="info-box">
+          <p><b>Nama</b> : <span id="infoNama">-</span></p>
+          <p><b>Jabatan</b> : <span id="infoJabatan">-</span></p>
+          <p><b>Lokasi</b> : <span id="infoLokasi">Kantor Pusat</span></p>
+        </div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>No</th><th>Tanggal</th><th>Hari</th>
+              <th>Jam Masuk</th><th>Jam Pulang</th>
+              <th>Keterangan</th><th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="riwayatTable"></tbody>
+        </table>
+
+        <div class="slip-gaji">
+          <h4>Slip Gaji</h4>
+          <p>Gaji Pokok : <b id="gajiPokok">Rp 0</b></p>
+          <p>Total Hadir : <b id="totalHadir">0 Hari</b></p>
+          <p>Gaji / Hari : <b id="gajiHarian">Rp 0</b></p>
+          <hr/>
+          <p class="total">Total Gaji Diterima : <b id="totalGaji">Rp 0</b></p>
+          <button class="action-btn" onclick="downloadSlipPDF()">📄 Download PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daftar Anggota -->
+    <section id="anggota" class="section">
+      <div class="card">
+        <div class="card-header">
+          <h3>Daftar Anggota</h3>
+          <img src="logo-small.png" alt="Logo">
+        </div>
+
+        <div class="form-grid">
+          <input type="text" id="anggotaNama" placeholder="Nama"/>
+          <input type="text" id="anggotaJabatan" placeholder="Jabatan"/>
+          <input type="number" id="anggotaGaji" placeholder="Gaji Pokok"/>
+          <button class="action-btn" onclick="tambahAnggota()">Tambah</button>
+        </div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>No</th><th>Nama</th><th>Jabatan</th>
+              <th>Gaji Pokok</th><th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="anggotaTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="auth-check.js"></script>
+<script src="12-clock.js"></script>
+
+  <!-- jsPDF & jsPDF-AutoTable -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+<script src="00-auth.js"></script>
+<script src="01-init.js"></script>
+<script src="02-nav.js"></script>
+<script src="03-storage.js"></script>
+<script src="04-anggota.js"></script>
+<script src="05-absen.js"></script>
+<script src="06-riwayat.js"></script>
+<script src="07-slip.js"></script>
+<script src="08-util.js"></script>
+<script src="09-pdf.js"></script>
+<script src="10-dashboard.js"></script>
+<script src="11-laporan-pdf.js"></script>
+
+</body>
+</html>
